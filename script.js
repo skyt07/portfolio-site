@@ -9,7 +9,7 @@ const currentYear = document.getElementById("currentYear");
 
 function setTheme(theme) {
   const isLight = theme === "light";
-  document.body.classList.toggle("light", isLight);
+  document.documentElement.classList.toggle("light", isLight);
   themeIcon.textContent = isLight ? "☾" : "☀";
   themeToggle.setAttribute(
     "aria-label",
@@ -32,7 +32,10 @@ function setMenuOpen(isOpen) {
   );
 }
 
-setTheme(localStorage.getItem("theme") === "light" ? "light" : "dark");
+// Use the saved theme, or follow the device theme on the first visit.
+const savedTheme = localStorage.getItem("theme");
+const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+setTheme(savedTheme || (prefersLight ? "light" : "dark"));
 currentYear.textContent = new Date().getFullYear();
 
 function updateBackToTopVisibility() {
@@ -42,9 +45,20 @@ function updateBackToTopVisibility() {
 updateBackToTopVisibility();
 
 themeToggle.addEventListener("click", () => {
-  const nextTheme = document.body.classList.contains("light") ? "dark" : "light";
+  const nextTheme = document.documentElement.classList.contains("light")
+    ? "dark"
+    : "light";
   localStorage.setItem("theme", nextTheme);
   setTheme(nextTheme);
+});
+
+// Keep following the device theme until the user chooses a theme.
+const systemTheme = window.matchMedia("(prefers-color-scheme: light)");
+systemTheme.addEventListener("change", (event) => {
+  if (localStorage.getItem("theme")) {
+    return;
+  }
+  setTheme(event.matches ? "light" : "dark");
 });
 
 menuToggle.addEventListener("click", () => {
@@ -86,9 +100,39 @@ window.addEventListener(
 );
 
 backToTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  window.scrollTo({
+    top: 0,
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+  });
 });
 
+// Reveal elements as they scroll into view.
+const revealElements = document.querySelectorAll("[data-reveal]");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+  );
+
+  revealElements.forEach((element) => revealObserver.observe(element));
+} else {
+  // Fallback: show everything if scroll animation is not supported.
+  revealElements.forEach((element) => element.classList.add("is-visible"));
+}
+
+// Highlight the nav link for the section currently in view.
 const sectionObserver = new IntersectionObserver(
   (entries) => {
     const visibleSection = entries

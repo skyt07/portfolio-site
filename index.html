@@ -6,31 +6,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Personal portfolio of a developer and creator."
+      content="Shashi Kanth is a developer and creator building modern, interactive web experiences."
     />
+    <meta name="author" content="Shashi Kanth" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0b0c10" />
-    <title>Portfolio</title>
+    <meta property="og:title" content="Shashi Kanth — Developer &amp; Creator" />
+    <meta
+      property="og:description"
+      content="Modern, interactive web experiences built with care."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <title>Shashi Kanth — Developer &amp; Creator</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0c10'/%3E%3Cpath d='M20 46V18h7l15 17V18h7v28h-7L27 29v17z' fill='%23c8ff57'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
+    <script>
+      // Apply the saved theme (or the device theme) before the first paint.
+      (function () {
+        try {
+          document.documentElement.classList.add("js");
+          var stored = localStorage.getItem("theme");
+          var theme =
+            stored ||
+            (window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark");
+          var isLight = theme === "light";
+          document.documentElement.classList.toggle("light", isLight);
+          var themeColor = document.querySelector('meta[name="theme-color"]');
+          if (themeColor) {
+            themeColor.setAttribute(
+              "content",
+              isLight ? "#f5f6f2" : "#0b0c10",
+            );
+          }
+        } catch (error) {}
+      })();
+    </script>
   </head>
 
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="navbar">
-      <a href="#home" class="logo" aria-label="Sky portfolio home"
+      <a href="#home" class="logo" aria-label="Sky home"
         >SKY<span>.</span></a
       >
-
-      <button
-        class="menu-toggle"
-        id="menuToggle"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="primary-navigation"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
 
       <nav
         class="nav-links"
@@ -42,6 +73,9 @@
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
         <a href="#contact" class="nav-button">Let's Talk</a>
+      </nav>
+
+      <div class="nav-actions">
         <button
           class="theme-toggle"
           id="themeToggle"
@@ -51,10 +85,23 @@
         >
           <span class="theme-icon" aria-hidden="true">☀</span>
         </button>
-      </nav>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
       <!-- HERO -->
       <section id="home" class="hero">
         <div class="hero-content">
@@ -73,11 +120,19 @@
           <div class="hero-buttons">
             <a href="#projects" class="primary-button"> View my work → </a>
 
+            <a
+              href="Shashi_Kanth-resume.pdf"
+              class="secondary-button"
+              target="_blank"
+              rel="noopener"
+              >Resume ↗</a
+            >
+
             <a href="#contact" class="secondary-button"> Contact me </a>
           </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" aria-hidden="true">
           <div class="orb orb-one"></div>
           <div class="orb orb-two"></div>
 
@@ -90,7 +145,7 @@
 
             <div class="code">
               <p><span class="purple">const</span> developer = {</p>
-              <p class="indent">name: <span class="green">"Saiki"</span>,</p>
+              <p class="indent">name: <span class="green">"Shashi Kanth"</span>,</p>
               <p class="indent">
                 passion: <span class="green">"Building"</span>,
               </p>
@@ -103,12 +158,12 @@
 
       <!-- ABOUT -->
       <section id="about" class="section">
-        <div class="section-heading">
+        <div class="section-heading" data-reveal>
           <span>01</span>
           <h2>About me</h2>
         </div>
 
-        <div class="about-content">
+        <div class="about-content" data-reveal>
           <p>
             I'm a developer interested in web development, UI/UX, and building
             projects that are both useful and visually interesting.
@@ -123,41 +178,47 @@
 
       <!-- PROJECTS -->
       <section id="projects" class="section">
-        <div class="section-heading">
+        <div class="section-heading" data-reveal>
           <span>02</span>
           <h2>Selected projects</h2>
         </div>
 
         <div class="projects-grid">
-          <article class="project-card">
+          <article class="project-card" data-reveal>
             <div class="project-number">01</div>
 
-            <h3>TheAniku</h3>
+            <h3>My Notes</h3>
 
             <p>
-              A modern anime streaming platform with a clean, responsive
-              interface and dynamic anime data.
+              A full-stack notes app with notes, folders, reminders, and
+              sign-in, built with a Vue frontend and a FastAPI API.
             </p>
 
             <div class="project-tags">
-              <span>Next.js</span>
-              <span>TypeScript</span>
-              <span>Tailwind</span>
+              <span>Vue</span>
+              <span>FastAPI</span>
+              <span>SQLite</span>
             </div>
 
-            <a href="https://theaniku.vercel.app/" class="project-link">
-              View project ↗
-            </a>
+            <a
+              href="https://my-notes67.vercel.app/"
+              class="project-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View My Notes live site (opens in a new tab)"
+              >View live site ↗</a
+            >
           </article>
 
-          <article class="project-card">
+          <article class="project-card" data-reveal>
             <div class="project-number">02</div>
 
-            <h3>Project Two</h3>
+            <h3>This portfolio</h3>
 
             <p>
-              A project description goes here. Replace this with one of your own
-              projects.
+              The site you're reading now — a fast, dependency-free build with
+              a handcrafted responsive layout and a theme that remembers your
+              choice.
             </p>
 
             <div class="project-tags">
@@ -166,44 +227,64 @@
               <span>JavaScript</span>
             </div>
 
-            <a href="https://skyt-portfolio.vercel.app/" class="project-link">
-              View project ↗
-            </a>
+            <a
+              href="https://skyt-portfolio.vercel.app/"
+              class="project-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View this portfolio (opens in a new tab)"
+              >View live site ↗</a
+            >
           </article>
 
-          <article class="project-card">
+          <article class="project-card is-pending" data-reveal>
             <div class="project-number">03</div>
-            <h3>Project Three</h3>
 
-            <p>Another project you've created or are currently working on.</p>
+            <h3>Coming soon</h3>
+
+            <p>
+              A new experiment is in the works. I'll share the details here
+              once it's ready to show off.
+            </p>
 
             <div class="project-tags">
-              <span>JavaScript</span>
-              <span>Web</span>
+              <span>In progress</span>
             </div>
 
-            <a href="#" class="project-link"> View project ↗ </a>
+            <span class="project-link is-static">In progress</span>
           </article>
         </div>
       </section>
 
       <!-- CONTACT -->
       <section id="contact" class="contact-section">
-        <p class="eyebrow">03 — Get in touch</p>
-        <h2>
+        <p class="eyebrow" data-reveal>03 — Get in touch</p>
+        <h2 data-reveal="delay-1">
           Have an idea?<br />
           <span>Let's build it.</span>
         </h2>
-        <a href="mailto:your@email.com" class="primary-button"> Say hello → </a>
+        <div class="contact-actions" data-reveal="delay-2">
+          <a
+            href="mailto:wwwshashikanth9@gmail.com"
+            class="primary-button"
+            >Say hello →</a
+          >
+          <a
+            href="https://github.com/skyt07"
+            class="secondary-button"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </div>
       </section>
     </main>
 
     <footer>
-      <p>© <span id="currentYear">2026</span> Saiki. Built with curiosity.</p>
+      <p>© <span id="currentYear">2026</span> Shashi Kanth. Built with curiosity.</p>
 
       <div>
         <a href="https://github.com/skyt07">GitHub</a>
-        <!-- <a href="#">LinkedIn</a> -->
       </div>
     </footer>
 

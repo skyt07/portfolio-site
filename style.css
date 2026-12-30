@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-
 :root {
   --bg: #0b0c10;
   --surface: rgba(255, 255, 255, 0.055);
@@ -14,7 +12,28 @@
   --orange: #ff9d6c;
   --green: #9eea8a;
 
+  --glow-one: rgba(155, 140, 255, 0.09);
+  --glow-two: rgba(200, 255, 87, 0.035);
+
   --max-width: 1180px;
+}
+
+:root.light {
+  --bg: #f5f6f2;
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-hover: rgba(255, 255, 255, 0.95);
+  --border: rgba(20, 20, 20, 0.1);
+
+  --text: #151515;
+  --muted: #5f636b;
+
+  --accent: #58760f;
+  --purple: #7c6ae8;
+  --orange: #d97a45;
+  --green: #5f9f3e;
+
+  --glow-one: rgba(155, 140, 255, 0.12);
+  --glow-two: rgba(200, 255, 87, 0.08);
 }
 
 * {
@@ -25,58 +44,29 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
   background:
-    radial-gradient(
-      circle at 75% 15%,
-      rgba(155, 140, 255, 0.09),
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 15% 60%,
-      rgba(200, 255, 87, 0.035),
-      transparent 30%
-    ),
+    radial-gradient(circle at 75% 15%, var(--glow-one), transparent 30%),
+    radial-gradient(circle at 15% 60%, var(--glow-two), transparent 30%),
     var(--bg);
   color: var(--text);
   font-family: "DM Sans", sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
   transition:
     background 0.4s ease,
     color 0.4s ease;
 }
 
-body.light {
-  --bg: #f5f6f2;
-  --surface: rgba(255, 255, 255, 0.7);
-  --surface-hover: rgba(255, 255, 255, 0.95);
-  --border: rgba(20, 20, 20, 0.1);
-  --text: #151515;
-  --muted: #666a70;
-  --accent: #95c51a;
-
-  background:
-    radial-gradient(
-      circle at 75% 15%,
-      rgba(155, 140, 255, 0.12),
-      transparent 30%
-    ),
-    radial-gradient(
-      circle at 15% 60%,
-      rgba(200, 255, 87, 0.08),
-      transparent 30%
-    ),
-    var(--bg);
-}
-
-body.light .navbar {
+html.light .navbar {
   background: rgba(255, 255, 255, 0.65);
 }
 
-body.light .code-card {
+html.light .code-card {
   background: rgba(255, 255, 255, 0.65);
 
   box-shadow:
@@ -84,18 +74,47 @@ body.light .code-card {
     inset 0 1px rgba(255, 255, 255, 0.8);
 }
 
-body.light .code p {
+html.light .code p {
   color: #45474d;
 }
 
-body.light .hero h1 span,
-body.light .contact-section h2 span {
+html.light .hero h1 span,
+html.light .contact-section h2 span {
   -webkit-text-stroke-color: rgba(20, 20, 20, 0.35);
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: #10120b;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #10120b;
+  font-size: 14px;
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* =========================
@@ -107,12 +126,14 @@ NAVBAR
   top: 20px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(92%, var(--max-width));
-  height: 64px;
+  width: auto;
+  max-width: min(92%, var(--max-width));
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
+  gap: 16px;
+  padding: 0 16px;
   background: rgba(15, 16, 21, 0.65);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -124,15 +145,9 @@ NAVBAR
     border-color 0.4s ease;
 }
 
-.navbar nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
 .logo {
   font-family: "Space Grotesk", sans-serif;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.5px;
 }
@@ -143,7 +158,7 @@ NAVBAR
 
 .nav-links a:not(.nav-button) {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 12px;
   transition: color 0.25s ease;
 }
 
@@ -190,7 +205,15 @@ NAVBAR
 }
 
 .nav-links {
-  gap: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* =========================
@@ -198,17 +221,17 @@ THEME TOGGLE
 ========================= */
 
 .theme-toggle {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 9px;
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
-  font-size: 17px;
+  font-size: 14px;
   transition:
     background 0.25s ease,
     border-color 0.25s ease;
@@ -219,11 +242,11 @@ THEME TOGGLE
 }
 
 .nav-button {
-  padding: 10px 16px;
-  border-radius: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
   background: var(--text);
   color: #111;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
   transition:
     transform 0.25s ease,
@@ -259,6 +282,7 @@ HERO
 .eyebrow {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 24px;
   color: var(--accent);
@@ -554,6 +578,19 @@ PROJECTS
   line-height: 1.7;
 }
 
+.hero h1,
+.section-heading h2,
+.contact-section h2,
+.project-card h3 {
+  text-wrap: balance;
+}
+
+.hero-description,
+.about-content p,
+.project-card p {
+  text-wrap: pretty;
+}
+
 .project-tags {
   display: flex;
   flex-wrap: wrap;
@@ -567,14 +604,6 @@ PROJECTS
   background: rgba(255, 255, 255, 0.06);
   color: #bbb;
   font-size: 11px;
-}
-
-.project-link {
-  margin-top: auto;
-  padding-top: 28px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 600;
 }
 
 /* =========================
@@ -603,6 +632,35 @@ CONTACT
 .contact-section h2 span {
   color: transparent;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.project-card.is-pending::before {
+  opacity: 0.02;
+}
+
+.project-link {
+  margin-top: auto;
+  padding-top: 28px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.project-link:not(.is-static):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.project-link.is-static {
+  color: var(--muted);
+  cursor: default;
 }
 
 /* =========================
@@ -672,31 +730,25 @@ footer a {
 LIGHT THEME
 ========================= */
 
-body.light .navbar {
-  background: rgba(255, 255, 255, 0.75);
-}
-
-body.light .project-tags span {
+html.light .project-tags span {
   color: var(--muted);
+  background: rgba(20, 20, 20, 0.05);
 }
 
-body.light .nav-button {
-  color: #111;
+html.light .nav-button {
+  background: var(--accent);
+  color: #10120b;
 }
 
-body.light .nav-links {
+html.light .nav-links {
   color: var(--text);
 }
 
-body.light .hero-visual .code-card {
-  background: rgba(255, 255, 255, 0.65);
-}
-
-body.light .window-bar span {
+html.light .window-bar span {
   background: rgba(20, 20, 20, 0.2);
 }
 
-body.light .project-card {
+html.light .project-card {
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.9),
@@ -717,6 +769,64 @@ ANIMATION
   50% {
     transform: translateY(-18px);
   }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content > * {
+  animation: rise-in 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-content > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.hero-content > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.hero-content > *:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.hero-visual {
+  animation: rise-in 0.8s 0.15s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Reveal elements as they enter the viewport (only when JS is available).
+   The standalone `translate` property is used so it does not conflict with
+   the hover transform on project cards. */
+.js [data-reveal] {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 0.6s ease,
+    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.js [data-reveal="delay-1"] {
+  transition-delay: 0.08s;
+}
+
+.js [data-reveal="delay-2"] {
+  transition-delay: 0.16s;
 }
 
 /* =========================
@@ -755,16 +865,19 @@ RESPONSIVE
 
   .nav-links {
     position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    left: 0;
+    top: calc(100% + 8px);
+    right: 14px;
+    left: auto;
+    width: max-content;
+    min-width: 170px;
+    max-width: calc(100vw - 32px);
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
-    padding: 10px;
+    gap: 2px;
+    padding: 8px;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 14px;
     background: rgba(15, 16, 21, 0.96);
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(18px);
@@ -773,6 +886,7 @@ RESPONSIVE
     pointer-events: none;
     visibility: hidden;
     transform: translateY(-6px);
+    transform-origin: top right;
     transition:
       opacity 0.2s ease,
       transform 0.2s ease,
@@ -787,8 +901,11 @@ RESPONSIVE
   }
 
   .nav-links a:not(.nav-button) {
-    padding: 10px 12px;
-    border-radius: 9px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.3;
+    white-space: nowrap;
   }
 
   .nav-links a:not(.nav-button):hover {
@@ -796,16 +913,21 @@ RESPONSIVE
   }
 
   .nav-button {
-    margin-top: 4px;
+    margin-top: 2px;
+    padding: 8px 12px;
     text-align: center;
+    font-size: 13px;
+    line-height: 1.3;
+    white-space: nowrap;
   }
 
   .theme-toggle {
-    width: 100%;
-    height: 42px;
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
   }
 
-  body.light .nav-links {
+  html.light .nav-links {
     background: rgba(255, 255, 255, 0.97);
   }
 
@@ -911,5 +1033,16 @@ RESPONSIVE
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-content > *,
+  .hero-visual {
+    animation: none;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
   }
 }
