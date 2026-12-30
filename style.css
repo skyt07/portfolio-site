@@ -735,9 +735,29 @@ html.light .project-tags span {
   background: rgba(20, 20, 20, 0.05);
 }
 
-html.light .nav-button {
+html:not(.light) .nav-button {
   background: var(--accent);
   color: #10120b;
+}
+
+html.light .nav-button {
+  background: #a8e04a;
+  color: #10120b;
+}
+
+html.light .nav-button:hover,
+html.light .nav-button:focus-visible {
+  background: #c0f060;
+}
+
+html.light .primary-button {
+  background: #a8e04a;
+  color: #10120b;
+}
+
+html.light .primary-button:hover,
+html.light .primary-button:focus-visible {
+  background: #c0f060;
 }
 
 html.light .nav-links {
